@@ -1,0 +1,161 @@
+/* ---------- গ্লোসি রূপ: চকচকে কাচের মতো বাটন, বড় আর গোছানো লেখা ---------- */
+:root {
+  --gloss: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0, rgba(255, 255, 255, 0.12) 48%, rgba(255, 255, 255, 0) 49%);
+  --pink-shadow: rgba(224, 69, 127, 0.32);
+}
+body { font-size: 16px; line-height: 1.65; }
+.pagebody { gap: 16px; }
+.stack { gap: 14px; }
+.help { font-size: 14.5px; line-height: 1.7; }
+
+/* কার্ড */
+.panel { padding: 18px; border-radius: 28px; border: 1px solid rgba(255, 255, 255, 0.95); background: linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.62)); box-shadow: 0 12px 30px rgba(200, 60, 120, 0.14), inset 0 1.5px 0 #fff; }
+.panel h3 { font-size: 17.5px; font-weight: 600; }
+.idea-card { border: 1px solid rgba(255, 255, 255, 0.95); border-radius: 26px; padding: 18px; background: linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.64)); box-shadow: 0 10px 26px rgba(200, 60, 120, 0.13), inset 0 1.5px 0 #fff; gap: 10px; }
+.idea-card b { font-size: 17.5px; }
+.idea-card p { font-size: 15.5px; line-height: 1.75; }
+.idea-card small { font-size: 13.5px; }
+.idea-card .em { font-size: 28px; }
+
+/* হোমের বাটন */
+.tiles { gap: 14px 12px; }
+.tile { border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 28px; padding: 16px 18px; min-height: 124px; gap: 10px; flex-direction: column; align-items: flex-start; justify-content: center; overflow: hidden;
+  background: radial-gradient(130% 70% at 25% -15%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 60%), linear-gradient(160deg, var(--c1), var(--c2));
+  box-shadow: 0 12px 24px var(--sh, rgba(224, 69, 127, 0.25)), inset 0 2px 0 rgba(255, 255, 255, 0.9), inset 0 -10px 18px rgba(255, 255, 255, 0.22); }
+.tile::before, .tile::after { display: none; }
+.tile .ti { width: 52px; height: 52px; border-radius: 50%; color: var(--deep); background: radial-gradient(circle at 30% 22%, #fff 0, #fff4f8 45%, #ffd6e5 100%); box-shadow: 0 6px 12px rgba(200, 60, 120, 0.28), inset 0 2px 3px #fff, inset 0 -4px 8px rgba(255, 140, 185, 0.45); flex: none; }
+.tile .tx { width: 100%; }
+.tile h3 { font-size: 17px; font-weight: 600; line-height: 1.3; }
+.tile p { font-size: 13.5px; line-height: 1.45; white-space: normal; overflow: visible; text-overflow: clip; opacity: 0.9; }
+.tile[style*="grid-column"] { flex-direction: row; align-items: center; min-height: 100px; gap: 16px; padding: 14px 22px; }
+.tl1 { --c1: #ffd6e6; --c2: #ffa3c6; --sh: rgba(255, 110, 165, 0.35); }
+.tl2 { --c1: #d4e9ff; --c2: #92c2f6; --sh: rgba(90, 150, 230, 0.35); }
+.tl3 { --c1: #ffc9dc; --c2: #ff8fb8; --sh: rgba(255, 90, 150, 0.38); }
+.tl4 { --c1: #e8dbff; --c2: #bb9cf6; --sh: rgba(150, 100, 240, 0.35); }
+.tl5 { --c1: #ffe4cd; --c2: #ffb78d; --sh: rgba(255, 150, 90, 0.35); }
+.tl6 { --c1: #cdf3e2; --c2: #84d6b1; --sh: rgba(60, 180, 130, 0.35); }
+.tl7 { --c1: #ffc4d8; --c2: #ff84aa; --sh: rgba(255, 80, 130, 0.38); }
+.tl8 { --c1: #ece1ff; --c2: #c7acf8; --sh: rgba(150, 110, 240, 0.35); }
+.tl9 { --c1: #ffd5c8; --c2: #ffa1ba; --sh: rgba(255, 110, 140, 0.38); }
+
+/* বোতাম */
+.btn { position: relative; border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 999px; padding: 14px 26px; min-height: 52px; font-size: 16px; font-weight: 600; color: #fff; text-shadow: 0 1px 2px rgba(150, 10, 70, 0.35);
+  background: var(--gloss), linear-gradient(180deg, #ff8fb7, #e8407f);
+  box-shadow: 0 10px 20px var(--pink-shadow), inset 0 1.5px 0 rgba(255, 255, 255, 0.75), inset 0 -5px 10px rgba(150, 10, 70, 0.25); }
+.btn::before { display: none; }
+.btn.ghost { color: var(--berry); text-shadow: none; border-color: rgba(255, 255, 255, 0.95); background: var(--gloss), linear-gradient(180deg, #ffffff, #ffe9f1); box-shadow: 0 6px 14px rgba(200, 60, 120, 0.16), inset 0 1.5px 0 #fff; }
+.chip, .tabs button { font-size: 14.5px; font-weight: 600; padding: 10px 16px; border: 1px solid rgba(255, 255, 255, 0.95); background: var(--gloss), linear-gradient(180deg, #ffffff, #ffeaf2); box-shadow: 0 5px 12px rgba(200, 60, 120, 0.14), inset 0 1.5px 0 #fff; }
+.chip.on, .chip.want.on, .tabs button[aria-pressed="true"], .seg button[aria-pressed="true"] { color: #fff; border-color: rgba(255, 255, 255, 0.6); background: var(--gloss), linear-gradient(180deg, #ff8fb7, #e8407f); box-shadow: 0 6px 14px var(--pink-shadow), inset 0 1.5px 0 rgba(255, 255, 255, 0.7); }
+.chip.want.on { background: var(--gloss), linear-gradient(180deg, #ffa070, #ec3a74); }
+.seg { padding: 4px; } .seg button { font-size: 14.5px; padding: 9px 8px; }
+.tabs { gap: 8px; }
+.ibtn { width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, 0.95); background: radial-gradient(circle at 30% 22%, #fff, #ffe3ee); box-shadow: 0 5px 12px rgba(200, 60, 120, 0.2), inset 0 2px 3px #fff, inset 0 -3px 6px rgba(255, 140, 185, 0.35); }
+.input { font-size: 16px; padding: 13px 16px; border-radius: 18px; border: 1px solid rgba(224, 69, 127, 0.14); background: rgba(255, 255, 255, 0.92); box-shadow: inset 0 2px 5px rgba(200, 60, 120, 0.08); }
+.lbl, label.lbl { font-size: 13.5px; }
+.topbar { box-shadow: 0 4px 16px rgba(200, 60, 120, 0.1); border-bottom: 1px solid rgba(255, 255, 255, 0.8); }
+.topbar h1, .topbar h2 { font-size: 18.5px; }
+
+/* বড় ও গোছানো তালিকা */
+.pick { width: 100%; text-align: left; display: grid; gap: 6px; padding: 15px 18px; border-radius: 22px; font-size: 15.5px; line-height: 1.7; color: var(--berry); border: 1px solid rgba(255, 255, 255, 0.95); background: var(--gloss), linear-gradient(180deg, #ffffff, #fff0f6); box-shadow: 0 8px 18px rgba(200, 60, 120, 0.13), inset 0 1.5px 0 #fff; transition: transform 0.2s var(--ease); }
+.pick:active { transform: scale(0.98); }
+.pick .tag { justify-self: start; padding: 2px 11px; border-radius: 999px; font: 700 12.5px/1.6 var(--f-body); background: rgba(255, 90, 140, 0.14); color: var(--deep); }
+.picks { display: grid; gap: 10px; }
+.kinds { grid-template-columns: 1fr; gap: 10px; }
+.kind { padding: 14px 16px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.95); background: var(--gloss), linear-gradient(180deg, #ffffff, #fff0f6); box-shadow: 0 6px 14px rgba(200, 60, 120, 0.12), inset 0 1.5px 0 #fff; }
+.kind b { font-size: 16.5px; } .kind small { font-size: 13.5px; line-height: 1.5; }
+.kind[aria-pressed="true"] { border-color: var(--pink); background: var(--gloss), linear-gradient(180deg, #ffe0ec, #ffc4da); }
+.hint-card { padding: 16px 18px; border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.95); }
+.hint-card p.t { font-size: 16.5px; line-height: 1.75; }
+.hint-card small { font-size: 13px; }
+.pillst { font-size: 13px; padding: 3px 12px; }
+.game-card { padding: 20px 18px; border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.95); background: linear-gradient(160deg, #fffafc, #ffe3ee); box-shadow: inset 0 1.5px 0 #fff, 0 8px 18px rgba(200, 60, 120, 0.12); }
+.game-card p { font-size: 18px; line-height: 1.75; }
+.opt { padding: 16px 18px; border-radius: 22px; font-size: 16px; border: 1px solid rgba(255, 255, 255, 0.95); background: var(--gloss), linear-gradient(180deg, #ffffff, #fff0f6); box-shadow: 0 7px 16px rgba(200, 60, 120, 0.13), inset 0 1.5px 0 #fff; }
+.opts { gap: 10px; }
+.gamecard { position: relative; border: 1px solid rgba(255, 255, 255, 0.95); border-radius: 28px; padding: 18px 20px; gap: 16px; background: var(--gloss), linear-gradient(160deg, #ffffff, #ffe6f0); box-shadow: 0 12px 26px rgba(200, 60, 120, 0.16), inset 0 2px 0 #fff; }
+.gamecard .gem { width: 56px; height: 56px; border-radius: 50%; font-size: 28px; background: radial-gradient(circle at 30% 22%, #fff, #ffdbe8); box-shadow: 0 5px 12px rgba(200, 60, 120, 0.22), inset 0 2px 3px #fff, inset 0 -4px 8px rgba(255, 140, 185, 0.4); }
+.gamecard b { font-size: 18px; } .gamecard small { font-size: 13.5px; line-height: 1.55; }
+.dice-res b, .reveal b { font-size: 17px; } .dice-res small, .reveal small { font-size: 13px; }
+.msg { font-size: 16px; } .bub { font-size: 16px; }
+.walls { grid-template-columns: repeat(3, 1fr); gap: 12px; } .wth { font-size: 13px; }
+.row h3 { font-size: 16px; }
+.code-box.small { font-size: 12.5px; letter-spacing: 0.04em; word-break: break-all; padding: 12px; }
+.steps { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-size: 14.5px; }
+a.chip { text-decoration: none; display: inline-block; }
+.hero { padding: 10px 0 20px; }
+.fur-wrap svg.gh { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 8px 10px rgba(226, 51, 122, 0.3)); }
+
+/* ---------- গাঢ় গ্লোসি ---------- */
+html[data-theme="dark"] { --gloss: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0, rgba(255, 255, 255, 0.05) 48%, rgba(255, 255, 255, 0) 49%); --pink-shadow: rgba(255, 46, 110, 0.45); }
+html[data-theme="dark"] .panel, html[data-theme="dark"] .idea-card { border-color: rgba(255, 140, 180, 0.22); background: linear-gradient(160deg, rgba(74, 18, 46, 0.88), rgba(46, 10, 30, 0.8)); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 1.5px 0 rgba(255, 170, 200, 0.2); }
+html[data-theme="dark"] .tile { border-color: rgba(255, 150, 190, 0.35); box-shadow: 0 12px 26px var(--sh), inset 0 2px 0 rgba(255, 190, 215, 0.4), inset 0 -10px 18px rgba(0, 0, 0, 0.22);
+  background: radial-gradient(130% 70% at 25% -15%, rgba(255, 190, 215, 0.35), rgba(255, 255, 255, 0) 60%), linear-gradient(160deg, var(--c1), var(--c2)); }
+html[data-theme="dark"] .tile h3 { color: #fff; }
+html[data-theme="dark"] .tile p { color: #ffe3ee; opacity: 1; }
+html[data-theme="dark"] .tile .ti { color: #fff; background: radial-gradient(circle at 30% 22%, #ff9fbf 0, #ff4f86 45%, #b0124a 100%); box-shadow: 0 0 16px rgba(255, 46, 110, 0.55), inset 0 2px 3px rgba(255, 255, 255, 0.55), inset 0 -4px 8px rgba(90, 0, 30, 0.45); }
+html[data-theme="dark"] .tl1 { --c1: #b8235f; --c2: #62103a; --sh: rgba(255, 46, 110, 0.3); }
+html[data-theme="dark"] .tl2 { --c1: #7d2fa8; --c2: #36105c; --sh: rgba(160, 80, 255, 0.3); }
+html[data-theme="dark"] .tl3 { --c1: #d52c6c; --c2: #70123a; --sh: rgba(255, 46, 110, 0.35); }
+html[data-theme="dark"] .tl4 { --c1: #8a30a0; --c2: #40135c; --sh: rgba(190, 80, 255, 0.3); }
+html[data-theme="dark"] .tl5 { --c1: #bc4452; --c2: #58182c; --sh: rgba(255, 90, 90, 0.3); }
+html[data-theme="dark"] .tl6 { --c1: #e82d62; --c2: #6c1030; --sh: rgba(255, 46, 110, 0.6); }
+html[data-theme="dark"] .tl7 { --c1: #c82262; --c2: #5e1032; --sh: rgba(255, 46, 110, 0.3); }
+html[data-theme="dark"] .tl8 { --c1: #7c34a2; --c2: #38124f; --sh: rgba(160, 80, 255, 0.3); }
+html[data-theme="dark"] .tl9 { --c1: #f03468; --c2: #7e133b; --sh: rgba(255, 46, 110, 0.5); }
+html[data-theme="dark"] .btn { border-color: rgba(255, 200, 220, 0.5); background: var(--gloss), linear-gradient(180deg, #ff5f94, #c4154f); box-shadow: 0 0 18px rgba(255, 46, 110, 0.5), inset 0 1.5px 0 rgba(255, 255, 255, 0.45), inset 0 -5px 10px rgba(90, 0, 30, 0.4); }
+html[data-theme="dark"] .btn.ghost { color: var(--berry); border-color: rgba(255, 150, 190, 0.28); background: var(--gloss), linear-gradient(180deg, #6a1a42, #431029); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4), inset 0 1.5px 0 rgba(255, 170, 200, 0.22); }
+html[data-theme="dark"] .chip, html[data-theme="dark"] .tabs button, html[data-theme="dark"] .pick, html[data-theme="dark"] .kind, html[data-theme="dark"] .opt, html[data-theme="dark"] .gamecard { color: var(--berry); border-color: rgba(255, 150, 190, 0.25); background: var(--gloss), linear-gradient(180deg, #62183c, #3d0f26); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4), inset 0 1.5px 0 rgba(255, 170, 200, 0.2); }
+html[data-theme="dark"] .gamecard { background: var(--gloss), linear-gradient(160deg, #6e1c44, #3c0f26); }
+html[data-theme="dark"] .gamecard .gem, html[data-theme="dark"] .ibtn { border-color: rgba(255, 150, 190, 0.3); background: radial-gradient(circle at 30% 22%, #ff8fb3, #b0124a); box-shadow: 0 0 12px rgba(255, 46, 110, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.4); }
+html[data-theme="dark"] .chip.on, html[data-theme="dark"] .tabs button[aria-pressed="true"], html[data-theme="dark"] .seg button[aria-pressed="true"], html[data-theme="dark"] .kind[aria-pressed="true"] { color: #fff; background: var(--gloss), linear-gradient(180deg, #ff5f94, #c4154f); border-color: rgba(255, 200, 220, 0.5); }
+html[data-theme="dark"] .pick .tag { background: rgba(255, 90, 140, 0.25); color: #ffd0e0; }
+html[data-theme="dark"] .game-card { border-color: rgba(255, 150, 190, 0.25); background: linear-gradient(160deg, #6e1c44, #3c0f26); }
+html[data-theme="dark"] .input { background: rgba(38, 9, 25, 0.95); border-color: rgba(255, 150, 190, 0.2); }
+html[data-theme="dark"] .topbar { border-bottom-color: rgba(255, 150, 190, 0.15); }
+.pagebody > .sec-sub, .sec-sub { background: rgba(255, 255, 255, 0.72); padding: 10px 16px; border-radius: 18px; font-size: 14.5px; }
+html[data-theme="dark"] .sec-sub { background: rgba(60, 14, 38, 0.8); }
+
+/* ===== হোম: হিরো কার্ড, ভালোবাসার সারি, ছোট টাইল ===== */
+.herocard { display: flex; align-items: center; gap: 14px; padding: 14px; margin: 12px 0; border-radius: 26px; background: rgba(255,255,255,.62); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1.5px solid rgba(255,255,255,.9); box-shadow: 0 10px 24px rgba(180,60,100,.18); }
+.herocard .hc-heart { flex: none; }
+.herocard .hc-tx { min-width: 0; }
+.herocard h1 { font-size: 21px; line-height: 1.25; margin: 0 0 6px; }
+.chipline { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill-info { font-size: 13px; padding: 5px 10px; border-radius: 999px; background: #fff; color: var(--deep); box-shadow: 0 2px 6px rgba(180,60,100,.15); }
+.lovebar { margin: 0 0 12px; padding: 10px 12px; border-radius: 22px; background: rgba(255,255,255,.62); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1.5px solid rgba(255,255,255,.9); }
+.lovebar .lb-t { display: block; font-size: 13px; font-weight: 700; color: var(--deep); margin-bottom: 8px; }
+.lb-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.lb-row button { flex: 1 0 58px; display: grid; justify-items: center; gap: 2px; padding: 8px 4px; border-radius: 16px; background: #fff; box-shadow: 0 3px 8px rgba(180,60,100,.18); }
+.lb-row button b { font-size: 22px; line-height: 1; }
+.lb-row button small { font-size: 11px; color: var(--muted); }
+.lb-row button:active { transform: scale(.92); }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tile { min-height: 86px; }
+.tile .ti { font-size: 26px; }
+.tile .dot { position: absolute; top: 10px; right: 12px; width: 11px; height: 11px; border-radius: 50%; background: #ff3b7a; box-shadow: 0 0 0 3px rgba(255,255,255,.9); }
+.tile h3 { font-size: 16px; }
+.tile p { font-size: 12.5px; }
+html[data-theme=dark] .herocard, html[data-theme=dark] .lovebar { background: rgba(40,12,26,.62); border-color: rgba(255,140,180,.3); }
+html[data-theme=dark] .pill-info, html[data-theme=dark] .lb-row button { background: rgba(255,255,255,.12); color: #ffd3e3; }
+html[data-theme=dark] .lovebar .lb-t { color: #ffb3cd; }
+
+/* ===== সেটিং: ছোট ভাঁজ-করা অংশ ===== */
+.acc { border-radius: 20px; background: rgba(255,255,255,.7); border: 1.5px solid rgba(255,255,255,.9); box-shadow: 0 4px 12px rgba(180,60,100,.12); margin-bottom: 8px; overflow: hidden; }
+.acc > summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 13px 14px; font-weight: 700; font-size: 16px; cursor: pointer; }
+.acc > summary::-webkit-details-marker { display: none; }
+.acc > summary .ae { font-size: 22px; }
+.acc > summary::after { content: '›'; margin-left: auto; font-size: 24px; color: var(--muted); transition: transform .2s; }
+.acc[open] > summary::after { transform: rotate(90deg); }
+.acc .accb { padding: 2px 14px 14px; display: grid; gap: 10px; }
+.walls { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 10px !important; }
+.wth { width: 100%; min-width: 0; align-content: start; justify-items: stretch; text-align: center; }
+html[data-theme=dark] .acc { background: rgba(40,12,26,.65); border-color: rgba(255,140,180,.25); }
+.tiles .tile { flex-direction: row !important; align-items: center; min-height: 78px; padding: 10px 12px; gap: 10px; }
+.tiles .tile .ti { width: 48px; height: 48px; flex: none; font-size: 26px; }
+.tiles .tile h3 { font-size: 16px; margin: 0; }
+.tiles .tile p { font-size: 12px; margin: 2px 0 0; }
+
+/* ভিডিও ঘরে ছবি না আসা পর্যন্ত ফোনের নিজস্ব প্লে-চিহ্ন লুকানো */
+.callLayer video { visibility: hidden; background: transparent; }
+.callLayer video.has { visibility: visible; }
+.callLayer video::-webkit-media-controls, .callLayer video::-webkit-media-controls-start-playback-button, .callLayer video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }

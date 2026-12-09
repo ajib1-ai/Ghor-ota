@@ -1,0 +1,30 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>আপডেট পরীক্ষা</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;margin:0;padding:18px;background:#fff5f8;color:#3b1a2a}h1{font-size:20px;margin:0 0 6px}textarea{width:100%;box-sizing:border-box;min-height:90px;font:12px monospace;border:1.5px solid #e0a3bb;border-radius:12px;padding:8px}button{margin:10px 0;padding:12px 18px;border:0;border-radius:14px;background:#e0457b;color:#fff;font-size:16px;font-weight:700}.l{padding:8px 12px;margin:6px 0;border-radius:12px;background:#fff;border:1px solid #f0c6d6;word-break:break-word}.ok{border-color:#7bc47f;background:#f0fbf0}.bad{border-color:#e0457b;background:#ffe9f0;font-weight:700}small{opacity:.7}</style></head><body>
+<h1>আপডেট পরীক্ষা</h1><p><small>ঠিক কোথায় আটকাচ্ছে, তা এখানে দেখা যাবে। নিচের ঘরে <b>ota-public-key.txt</b> ফাইলের লেখাটা (প্রকাশ্য চাবি, গোপন কিছু না) পেস্ট করো।</small></p>
+<textarea id="k" placeholder="MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE..."></textarea><br><button id="go" type="button">পরীক্ষা শুরু করো</button><div id="out"></div>
+<script>
+var out=document.getElementById('out');
+function L(t,c){var d=document.createElement('div');d.className='l '+(c||'');d.textContent=t;out.appendChild(d);return d}
+function b64(s){s=s.replace(/\s+/g,'');var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function hex(buf){return crypto.subtle.digest('SHA-1',buf).then(function(h){return[].map.call(new Uint8Array(h),function(b){return('0'+b.toString(16)).slice(-2)}).join('')})}
+document.getElementById('go').onclick=function(){
+  out.innerHTML='';var base=location.href.replace(/[^\/]*$/,'');var key=document.getElementById('k').value.trim();
+  L('ঠিকানা: '+base);
+  L('ব্রাউজারের ক্ষমতা: crypto='+(window.crypto&&crypto.subtle?'আছে':'নেই')+', serviceWorker='+('serviceWorker' in navigator?'আছে':'নেই')+', caches='+(window.caches?'আছে':'নেই'));
+  var vt,sg,m;
+  Promise.all([fetch(base+'version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('version.json '+r.status);return r.text()}),fetch(base+'version.sig?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('version.sig '+r.status);return r.text()})]).then(function(a){
+    vt=a[0];sg=a[1].trim();m=JSON.parse(vt);
+    L('সার্ভারের সংস্করণ: '+m.v+' ('+new Date(m.v*1000).toLocaleString('bn-BD')+'), ফাইল '+Object.keys(m.files).length+'টি','ok');
+    L('rig.js ফাইল আছে: '+(m.files['js/rig.js']?'হ্যাঁ':'না')+' · mode.js: '+(m.files['js/mode.js']?'হ্যাঁ':'না')+' · পুরোনো hero ছবি: '+(Object.keys(m.files).some(function(k){return /hero_/.test(k)})?'এখনো আছে':'নেই'),m.files['js/rig.js']?'ok':'bad');
+    if(!key){L('চাবি পেস্ট করোনি, তাই সই যাচাই বাদ গেল।','bad');return}
+    return crypto.subtle.importKey('spki',b64(key),{name:'ECDSA',namedCurve:'P-256'},false,['verify']).then(function(pk){
+      return crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},pk,b64(sg),new TextEncoder().encode(vt))}).then(function(ok){
+      L(ok?'সই মিলেছে ✓ (অ্যাপ এই আপডেট নেবে)':'সই মেলেনি ✗ চাবি আর সার্ভারের সই আলাদা। অ্যাপ এই কারণেই আপডেট নিচ্ছে না।',ok?'ok':'bad')},function(e){L('চাবি পড়া গেল না: '+e.message+' (পুরোটা কপি করেছ?)','bad')});
+  }).then(function(){
+    var ps=Object.keys(m.files),i=0,bad=[],n=0,d=L('ফাইল যাচাই চলছে…');
+    function one(p){return fetch(base+encodeURI(p),{cache:'no-store'}).then(function(r){if(!r.ok){bad.push(p+' ('+r.status+')');return}return r.arrayBuffer().then(hex).then(function(h){if(h!==m.files[p])bad.push(p+' (হ্যাশ মেলেনি)')})}).catch(function(){bad.push(p+' (নামেনি)')}).then(function(){n++;d.textContent='ফাইল যাচাই: '+n+'/'+ps.length;return w()})}
+    function w(){return i>=ps.length?Promise.resolve():one(ps[i++])}
+    return Promise.all([w(),w(),w(),w(),w(),w()]).then(function(){L(bad.length?'সমস্যার ফাইল '+bad.length+'টি: '+bad.slice(0,8).join(', '):'সব ফাইল ঠিকমতো নামছে ✓',bad.length?'bad':'ok')});
+  }).catch(function(e){L('ব্যর্থ: '+e.message,'bad')});
+};
+</script></body></html>
