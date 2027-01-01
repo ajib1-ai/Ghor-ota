@@ -1,0 +1,2 @@
+সংখ্যার ফন্ট: Ekushey Lal Sabuj (Al Mamun Sumon, Ekushey Font Development Project, http://www.ekushey.org)
+লাইসেন্স: SIL Open Font License, Version 1.0 (http://scripts.sil.org/OFL)। ফন্ট ফাইল অপরিবর্তিত, শুধু WOFF ফরম্যাটে রাখা হয়েছে।
